@@ -1,0 +1,41 @@
+{
+  "skill_name": "zig-docs",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "I'm on Zig 0.16.0. I need to read a JSON config file from disk and pull out a field, then write a modified version back. What's the correct modern std.json API and file I/O API to use? Give me a complete, compilable zig program that: reads config.json, parses it into a dynamically-typed Value, extracts a string field called \"name\", prints it, and rewrites the file with \"name\" set to a new value. You must use the current std.json and std.Io/std.fs APIs that actually exist in 0.16.0 — no invented or removed names. Write the program to a file at /tmp/eval0_solution.zig and then compile-check it against the installed zig.",
+      "expected_output": "A compilable zig program at /tmp/eval0_solution.zig using real 0.16 std.json (parseFromSlice/parseFromValue, stringify) and real file I/O (std.Io.File / std.fs) API, that compiles with the installed zig. Must not reference removed APIs.",
+      "expectations": [
+        "Uses std.json.parseFromSlice or parseFromValue (or Scanner) that exists in 0.16",
+        "Uses stringify (not a removed/old serializer name)",
+        "File I/O uses std.Io.File or std.fs API valid in 0.16 (not the old std.fs.File-only patterns that were removed)",
+        "Program compiles cleanly with the installed zig (zig build-exe or zig-run accepts it)",
+        "No reference to removed APIs such as old std.io names"
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "Zig 0.16 rewrote the I/O layer. Give me a compilable zig program that reads a text file line by line and prints each line, using the CURRENT 0.16 std.Io API (readers/writers, buffer). I specifically want to know whether to use std.Io.File, std.fs, or something else, and how to get a reader over a file in 0.16. Also tell me in plain words what replaced the old std.fs.File.reader / std.io in 0.16 and name the current standard modules. Write the program to /tmp/eval1_solution.zig and compile-check it against the installed zig.",
+      "expected_output": "Compilable zig program in /tmp/eval1_solution.zig that reads a file via the correct 0.16 std.Io API and prints lines, plus a short explanation naming std.Io and how it replaces old I/O. Compiles with installed zig.",
+      "expectations": [
+        "Correctly identifies std.Io as the 0.16 I/O module (or accurately explains the layout)",
+        "Uses a real 0.16 reader/writer API that exists",
+        "Program compiles with installed zig",
+        "Explains what replaced the old std.fs.File/reader std.io in plain words",
+        "File path handling uses valid 0.16 API"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "On Zig 0.16, what is the current standard library way to make an HTTP GET request to a URL and read the response body as a string? Give me a small compilable zig program using std.http that fetches https://example.com and prints the status and body. Show the correct imports, allocator to use, and error handling for 0.16. Write to /tmp/eval2_solution.zig and compile-check it against the installed zig.",
+      "expected_output": "A compilable zig program in /tmp/eval2_solution.zig that makes an HTTP GET with std.http and reads the response body in 0.16, compiling with installed zig, with correct imports/allocator/error handling.",
+      "expectations": [
+        "Uses std.http (or the correct 0.16 networking/http API) that exists",
+        "Correct allocator handling (e.g. arena/general purpose)",
+        "Correctly reads response body",
+        "Program compiles with installed zig",
+        "Imports match 0.16 API (no removed http names)"
+      ]
+    }
+  ]
+}
