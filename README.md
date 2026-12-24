@@ -48,20 +48,31 @@ maintenance/            Checks used when upgrading
 
 ## Install
 
-Copy this folder, named `zig-docs`, into the directory where your agent looks
-for skills. For example:
+With the [`skills`](https://github.com/vercel-labs/skills) installer (needs
+Node.js), which knows where each agent keeps its skills:
 
-| Agent | Directory |
-| --- | --- |
-| Claude Code | `~/.claude/skills/zig-docs/` |
-| opencode | `~/.config/opencode/skills/zig-docs/` |
+```bash
+npx -y skills add disciple-dev/skill-zig-docs -g -y -a claude-code
+```
 
-For other agents, check their documentation for the skills directory. If yours
-has no skill support, put the folder anywhere and add a line to its instructions
-file (such as `AGENTS.md`): "For Zig standard library questions, follow
-`<path>/zig-docs/SKILL.md`."
+Change `-a` to your agent (`-a opencode`, for example), or repeat it for several.
+`-g` installs for all your projects; leave it out to install only in the current
+one. Update later with `npx -y skills update zig-docs -g -y`.
 
-Then install a matching `zig` on your PATH.
+Or with git alone, cloning into your agent's skills directory as `zig-docs`:
+
+```bash
+git clone https://github.com/disciple-dev/skill-zig-docs.git ~/.claude/skills/zig-docs
+```
+
+For opencode, use `~/.config/opencode/skills/zig-docs`. Update later with
+`git pull` in that folder.
+
+If your agent has no skill support, clone the repository anywhere and add a line
+to its instructions file (such as `AGENTS.md`): "For Zig standard library
+questions, follow `<path>/zig-docs/SKILL.md`."
+
+Then make sure a matching `zig` is on your PATH.
 
 ## Usage
 
